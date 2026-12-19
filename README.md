@@ -102,6 +102,12 @@ The DDPG agent handles the **high-level service caching** decisions, aiming to m
 
 The active inference agent handles the **low-level computation offloading** decisions, aiming to minimize the average service latency. Unlike conventional DRL, it selects policies by minimizing the expected free energy.
 
+**How active inference plays its role in DRL (中英双语动画 / bilingual animation):**
+
+![Active inference in DRL / 主动推理在深度强化学习中的作用](active_inference_drl.gif)
+
+> Following the free-energy formulation in [Rhys Gould's note](https://r-gould.github.io/2023/08/15/free-energy.html): the planner minimizes **Expected Free Energy (EFE)** — pragmatic value (matching the preferred reward prior p̃(r) = N(r_max, α²)) minus expected information gain (epistemic value) — and selects actions with CEM over the learned ensemble world model. / 依据 [Rhys Gould 的推导](https://r-gould.github.io/2023/08/15/free-energy.html)：低层规划器最小化**期望自由能（EFE）**——实用价值（靠近偏好奖励先验 p̃(r) = N(r_max, α²)）减去期望信息增益（认知价值）——并通过 CEM 在学到的集成世界模型上规划动作。
+
 **Sub-modules:**
 
 - `models.py` — Implements the `EnsembleModel` (an ensemble of probabilistic dynamics networks) and the `RewardModel`, which are used to predict the next state and reward.
